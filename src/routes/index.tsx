@@ -1,39 +1,38 @@
-import { createFileRoute } from '@tanstack/react-router'
-import logo from '../logo.svg'
+import { createFileRoute } from '@tanstack/react-router';
+import type { CandidateType } from '@/types/candidate';
+import Candidate from '@/components/candidate';
 
 export const Route = createFileRoute('/')({
   component: App,
-})
+});
+
+const data: Array<CandidateType> = [
+  {
+    name: 'John Doe',
+    age: 30,
+    experience: 5,
+    skills: ['JavaScript', 'React', 'Node.js'],
+    status: 'Pending',
+    working: true,
+  },
+  {
+    name: 'Jane Smith',
+    age: 25,
+    experience: 3,
+    skills: ['Python', 'Django', 'Flask'],
+    status: 'Reviewing',
+    working: false,
+  },
+];
 
 function App() {
   return (
     <div className="text-center">
-      <header className="min-h-screen flex flex-col items-center justify-center bg-[#282c34] text-white text-[calc(10px+2vmin)]">
-        <img
-          src={logo}
-          className="h-[40vmin] pointer-events-none animate-[spin_20s_linear_infinite]"
-          alt="logo"
-        />
-        <p>
-          Edit <code>src/routes/index.tsx</code> and save to reload.
-        </p>
-        <a
-          className="text-[#61dafb] hover:underline"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-        <a
-          className="text-[#61dafb] hover:underline"
-          href="https://tanstack.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn TanStack
-        </a>
-      </header>
+      <section>
+        {data.map((candidate, index) => (
+          <Candidate key={index} data={candidate} />
+        ))}
+      </section>
     </div>
-  )
+  );
 }
